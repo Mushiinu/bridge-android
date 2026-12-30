@@ -199,9 +199,11 @@
     </Style>
 
     <DataTemplate x:Key="FilaApp">
-        <Border x:Name="Bulto" BorderBrush="#6D7578" BorderThickness="5,0,0,0" Padding="14,8">
+        <Border x:Name="Bulto" BorderBrush="#6D7578" BorderThickness="5,0,0,0" Padding="12,6">
             <DockPanel>
                 <Button DockPanel.Dock="Right" Style="{StaticResource Abrir}" Content="Abrir" AutomationProperties.Name="{Binding Nombre, StringFormat=Abrir {0}}"/>
+                <Button DockPanel.Dock="Right" Style="{StaticResource Estrella}"/>
+                <Control Template="{StaticResource IconoApp}" Focusable="False" Margin="0,0,12,0"/>
                 <TextBlock Text="{Binding Nombre}" ToolTip="{Binding Paquete}" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
             </DockPanel>
         </Border>

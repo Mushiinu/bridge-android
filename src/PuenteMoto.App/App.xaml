@@ -59,6 +59,51 @@
                 <Setter Property="FontWeight" Value="SemiBold"/>
             </Style>
 
+            <!-- Ícono real de una app o, si no se pudo leer, su inicial -->
+            <ControlTemplate x:Key="IconoApp" TargetType="Control">
+                <Grid Width="28" Height="28">
+                    <Border x:Name="inicial" Background="{Binding Color}" CornerRadius="{DynamicResource RadioChico}">
+                        <TextBlock Text="{Binding Inicial}" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Image x:Name="icono" Source="{Binding Icono}" RenderOptions.BitmapScalingMode="HighQuality" Visibility="Collapsed"/>
+                </Grid>
+                <ControlTemplate.Triggers>
+                    <DataTrigger Binding="{Binding ConIcono}" Value="True">
+                        <Setter TargetName="inicial" Property="Visibility" Value="Collapsed"/>
+                        <Setter TargetName="icono" Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+            <!-- Se ve en las favoritas y, en las demás, al pasar por su fila -->
+            <Style x:Key="Estrella" TargetType="Button">
+                <Setter Property="Tag" Value="estrella"/>
+                <Setter Property="Foreground" Value="{DynamicResource Suave}"/>
+                <Setter Property="Content" Value="&#xE734;"/>
+                <Setter Property="ToolTip" Value="Poner en favoritas"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Opacity" Value="0"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="AutomationProperties.Name" Value="{Binding NombreEstrella}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="Transparent" Padding="8,4"><TextBlock Style="{StaticResource Icono}" FontSize="15" Text="{TemplateBinding Content}"/></Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter Property="Opacity" Value="1"/></DataTrigger>
+                    <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Opacity" Value="1"/></Trigger>
+                    <DataTrigger Binding="{Binding Fija}" Value="True">
+                        <Setter Property="Opacity" Value="1"/>
+                        <Setter Property="Content" Value="&#xE735;"/>
+                        <Setter Property="Foreground" Value="{DynamicResource Aviso}"/>
+                        <Setter Property="ToolTip" Value="Sacar de favoritas"/>
+                    </DataTrigger>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource Texto}"/></Trigger>
+                </Style.Triggers>
+            </Style>
+
             <Style TargetType="TextBox">
                 <Setter Property="Background" Value="Transparent"/>
                 <Setter Property="Foreground" Value="{DynamicResource Texto}"/>

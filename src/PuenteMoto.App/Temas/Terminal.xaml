@@ -26,7 +26,7 @@
     <CornerRadius x:Key="RadioFila">0</CornerRadius>
     <CornerRadius x:Key="RadioRiel">0</CornerRadius>
     <Thickness x:Key="LineaFila">0,0,0,1</Thickness>
-    <Thickness x:Key="RellenoFila">4,9</Thickness>
+    <Thickness x:Key="RellenoFila">4,6</Thickness>
     <Thickness x:Key="MargenFila">0,0,6,0</Thickness>
 
     <Style x:Key="Panel" TargetType="Border">
@@ -156,6 +156,8 @@
     <DataTemplate x:Key="FilaApp">
         <DockPanel>
             <Button DockPanel.Dock="Right" Style="{StaticResource Abrir}" Content="Abrir" AutomationProperties.Name="{Binding Nombre, StringFormat=Abrir {0}}"/>
+            <Button DockPanel.Dock="Right" Style="{StaticResource Estrella}"/>
+            <Control Template="{StaticResource IconoApp}" Focusable="False" Margin="0,0,12,0"/>
             <TextBlock Text="{Binding Nombre}" ToolTip="{Binding Paquete}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
         </DockPanel>
     </DataTemplate>

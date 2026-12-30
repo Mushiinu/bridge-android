@@ -53,6 +53,28 @@ Probar("no corta el cable si hay algo abierto", await Preparar("", false) == (nu
 Probar("si el Wi-Fi ya estaba activado solo conecta", await Preparar("5555", false) == ("192.168.0.5:5555", false));
 Probar("no activa el Wi-Fi si la PC está en otra red", await Preparar("", true, mismaRed: false) == (null, false));
 Probar("no repite si el Wi-Fi ya está conectado", await Preparar("5555", true, wifi: true) is ("192.168.0.5:5555", false) && !falso.Todos.Any(t => t.StartsWith("connect")));
+var archivoPreferidas = Path.Combine(Path.GetTempPath(), "bridge-prueba-" + Guid.NewGuid() + ".json");
+AppCelular[] cinco = [new("Agenda", "a.a"), new("Banco", "b.b"), new("Correo", "c.c"), new("Diario", "d.d"), new("Efectos", "e.e")];
+string Orden(Preferidas p, Dictionary<string, TimeSpan> uso) => string.Join(" ", p.Ordenar(cinco, uso).Select(a => a.App.Paquete[..1] + a.Grupo[..1]));
+var uso = Preferidas.LeerUso("package=c.c totalTimeUsed=\"05:20\"\npackage=d.d totalTimeUsed=\"1:00:01\"\npackage=c.c totalTimeUsed=\"04:00\"\npackage=e.e totalTimeUsed=\"00:00\"");
+Probar("lee el uso del celular y se queda con el mayor", uso["c.c"] == new TimeSpan(0, 5, 20) && uso["d.d"] == new TimeSpan(1, 0, 1) && !uso.ContainsKey("e.e"));
+var preferidas = new Preferidas(archivoPreferidas);
+Probar("sin favoritas ni uso, la lista queda igual", Orden(preferidas, []) == "aT bT cT dT eT");
+Probar("primero las más usadas del celular", Orden(preferidas, uso) == "dM cM aT bT eT");
+preferidas.Sumar("b.b");
+preferidas.Alternar("e.e");
+Probar("las favoritas van antes y abrir desde acá pesa más", Orden(new(archivoPreferidas), uso) == "eF bM dM cM aT");
+preferidas.Alternar("e.e");
+Probar("una favorita se puede sacar", !new Preferidas(archivoPreferidas).EsFija("e.e"));
+File.WriteAllText(archivoPreferidas, "roto");
+Probar("un archivo de favoritas dañado no rompe nada", Orden(new(archivoPreferidas), []) == "aT bT cT dT eT");
+File.Delete(archivoPreferidas);
+var carpetaIconos = Directory.CreateTempSubdirectory("bridge-prueba-").FullName;
+using (var zip = System.IO.Compression.ZipFile.Open(Path.Combine(carpetaIconos, "z.zip"), System.IO.Compression.ZipArchiveMode.Create))
+    foreach (var nombre in new[] { "com.ejemplo.app.png", "otra/carpeta.png", "otro.exe" }) zip.CreateEntry(nombre);
+IconosCelular.Extraer(Path.Combine(carpetaIconos, "z.zip"), carpetaIconos);
+Probar("de los íconos solo acepta nombres de paquete", Directory.GetFileSystemEntries(carpetaIconos).Select(Path.GetFileName).Order().SequenceEqual(["com.ejemplo.app.png", "z.zip"]));
+Directory.Delete(carpetaIconos, true);
 var consultas = 0;
 falso.Respuesta = a => a.Contains("devices") && ++consultas == 3 ? "" : Celular(a, "device");
 await adb.DesactivarWifi("192.168.0.5:5555");

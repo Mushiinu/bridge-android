@@ -57,7 +57,15 @@
             </Border>
             <Grid x:Name="listaApps">
                 <TextBlock x:Name="appsVacio" Style="{StaticResource Vacio}" Text="Conectá el celular para ver tus apps."/>
-                <ListBox x:Name="apps" ItemTemplate="{DynamicResource FilaApp}" AutomationProperties.Name="Apps"/>
+                <ListBox x:Name="apps" ItemTemplate="{DynamicResource FilaApp}" AutomationProperties.Name="Apps" VirtualizingPanel.IsVirtualizingWhenGrouping="True">
+                    <ListBox.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate><TextBlock Text="{Binding Name}" Foreground="{DynamicResource Suave}" FontSize="12.5" Margin="8,8,0,5"/></DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                        </GroupStyle>
+                    </ListBox.GroupStyle>
+                </ListBox>
             </Grid>
             <Border x:Name="globo" Style="{DynamicResource Globo}" Visibility="Collapsed"><TextBlock x:Name="cantidad"/></Border>
             <Grid x:Name="listaAvisos">

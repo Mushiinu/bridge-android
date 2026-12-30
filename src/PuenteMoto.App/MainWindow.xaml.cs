@@ -3,8 +3,10 @@ using Path = System.IO.Path;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using Microsoft.Win32;
@@ -12,7 +14,11 @@ using PuenteMoto.App.Temas;
 using PuenteMoto.Core;
 namespace PuenteMoto.App;
 
-record FilaApp(string Nombre, string Paquete, string Inicial, Brush Color);
+record FilaApp(string Nombre, string Paquete, string Inicial, Brush Color, ImageSource? Icono, bool Fija, string Grupo)
+{
+    public bool ConIcono => Icono != null;
+    public string NombreEstrella => (Fija ? "Sacar de favoritas " : "Poner en favoritas ") + Nombre;
+}
 record AppAbierta(string Serie, string Paquete, string Nombre, bool Horizontal);
 record FilaAviso(string App, string Paquete, string Titulo, string Texto, string Hora, string Inicial, Brush Color);
 
@@ -40,7 +46,13 @@ public partial class MainWindow : Window
     CamaraVirtual? camaraVirtual;
     TraerWindow? ventanaTraer;
     List<Requisito>? requisitos;  // resultado del último control de emergencia
-    List<FilaApp> todasLasApps = [];
+    List<AppCelular> todasLasApps = [];
+    Dictionary<string, TimeSpan> usoCelular = [];
+    readonly Preferidas preferidas = new(Environment.ExpandEnvironmentVariables(@"%LOCALAPPDATA%\PuenteMoto\preferidas.json"));
+    static readonly string CarpetaIconos = Environment.ExpandEnvironmentVariables(@"%LOCALAPPDATA%\PuenteMoto\iconos");
+    readonly Dictionary<string, ImageSource> iconos = [];
+    Task cargaIconos = Task.CompletedTask;
+    bool renovarIconos;           // al tocar Actualizar apps: alguna pudo cambiar de ícono
     List<Notificacion> ultimosAvisos = [], avisosMostrados = [];
     string? idCelular;            // celular elegido, sea por USB o Wi-Fi
     string? idApps;               // celular al que pertenecen las apps cargadas
@@ -82,10 +94,15 @@ public partial class MainWindow : Window
             var d = new OpenFileDialog { Multiselect = true, Title = "Enviar al celular" };
             if (d.ShowDialog(this) == true) await Enviar(d.FileNames);
         });
-        Al(cargarApps, () => CargarApps(Serie));
+        Al(cargarApps, () => { renovarIconos = true; return CargarApps(Serie); });
         apps.AddHandler(System.Windows.Controls.Primitives.ButtonBase.ClickEvent, new RoutedEventHandler(async (_, e) =>
         {
-            if (e.OriginalSource is Button { DataContext: FilaApp f } b) await Accion(b, () => AbrirApp(f.Paquete, f.Nombre));
+            if (e.OriginalSource is Button { DataContext: FilaApp fila, Tag: "estrella" })
+            {
+                await Seguro(() => { preferidas.Alternar(fila.Paquete); return Task.CompletedTask; });
+                Filtrar();
+            }
+            else if (e.OriginalSource is Button { DataContext: FilaApp f } b) await Accion(b, () => AbrirApp(f.Paquete, f.Nombre));
         }));
         avisos.MouseDoubleClick += async (_, e) =>
         {
@@ -353,6 +370,7 @@ public partial class MainWindow : Window
         var app = new AppAbierta(Serie, paquete, nombre, Horizontal: false);
         await Sesion("app-" + paquete, ArgumentosDe(app));
         appsAbiertas[$"app-{paquete}:{app.Serie}"] = app;
+        preferidas.Sumar(paquete);
     }
 
     string[] ArgumentosDe(AppAbierta app)
@@ -555,7 +573,7 @@ public partial class MainWindow : Window
     // Activarlo corta el cable unos segundos: solo si no hay nada abierto, y las acciones esperan a que termine
     async Task PrepararWifi(string serie)
     {
-        if (!opciones.WifiAutomatico || sinReconexion || conWifiListo.Contains(serie) || new Equipo(serie, "").PorWifi || !cargaApps.IsCompleted) return;
+        if (!opciones.WifiAutomatico || sinReconexion || conWifiListo.Contains(serie) || new Equipo(serie, "").PorWifi || !cargaApps.IsCompleted || !cargaIconos.IsCompleted) return;
         try
         {
             var sinUso = ocupado == 0 && !sonando && ventanaTraer == null && scrcpy.Procesos("").Count == 0;
@@ -590,8 +608,12 @@ public partial class MainWindow : Window
         if (todasLasApps.Count == 0) appsVacio.Text = "Leyendo tus apps...";
         try
         {
-            todasLasApps = (await scrcpy.Apps(runner, serie)).Select(a => new FilaApp(a.Nombre, a.Paquete, Inicial(a.Nombre), ColorDe(a.Paquete))).ToList();
+            var uso = LeerUso();   // a la vez que la lista, para no demorarla
+            todasLasApps = await scrcpy.Apps(runner, serie);
+            await uso;
             appsVacio.Text = "No hay apps con ese nombre.";
+            LeerIconos();
+            cargaIconos = TraerIconos(serie);
             Filtrar();
             Movimiento.EntrarFilas(apps, _ => true);
             ultimosAvisos = [];   // para que los avisos tomen los nombres recién leídos
@@ -602,14 +624,59 @@ public partial class MainWindow : Window
             appsVacio.Text = "No se pudieron leer las apps.";
             Anotar(ex.Message);
         }
+
+        async Task LeerUso()
+        {
+            try { usoCelular = Preferidas.LeerUso((await runner.Ejecutar(RutaAdb, ["-s", serie, "shell", Preferidas.ConsultaUso], TimeSpan.FromSeconds(6))).Salida); }
+            catch (Exception) { /* Sin ese dato, se ordenan por lo que se abre desde acá */ }
+        }
+    }
+
+    void LeerIconos()
+    {
+        foreach (var a in todasLasApps)
+        {
+            var archivo = Path.Combine(CarpetaIconos, a.Paquete + ".png");
+            if (iconos.ContainsKey(a.Paquete) || !File.Exists(archivo)) continue;
+            try
+            {
+                var imagen = new BitmapImage();
+                imagen.BeginInit();
+                imagen.CacheOption = BitmapCacheOption.OnLoad;
+                imagen.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
+                imagen.UriSource = new(archivo);
+                imagen.EndInit();
+                imagen.Freeze();
+                iconos[a.Paquete] = imagen;
+            }
+            catch (Exception) { /* Dañado: queda la inicial */ }
+        }
+    }
+
+    // Aparte de la lista, para no demorarla. Se guardan en la PC: las próximas veces ya están
+    async Task TraerIconos(string serie)
+    {
+        var faltan = todasLasApps.Select(a => a.Paquete).Where(p => renovarIconos || !iconos.ContainsKey(p)).ToList();
+        if (faltan.Count == 0) return;
+        if (renovarIconos) iconos.Clear();
+        renovarIconos = false;
+        try { await new IconosCelular(runner, RutaAdb, Path.Combine(AppContext.BaseDirectory, "iconos.jar")).Traer(serie, faltan, CarpetaIconos); }
+        catch (Exception) { /* No todos los celulares lo permiten: quedan las iniciales */ }
+        if (cerrada) return;
+        LeerIconos();
+        Filtrar();
     }
 
     void Filtrar()
     {
         pista.Visibility = filtro.Text == "" ? Visibility.Visible : Visibility.Hidden;
         var texto = filtro.Text.Trim();
-        var lista = todasLasApps.Where(a => a.Nombre.Contains(texto, StringComparison.CurrentCultureIgnoreCase)).ToList();
-        apps.ItemsSource = lista;
+        var lista = preferidas.Ordenar(todasLasApps, usoCelular)
+            .Where(a => a.App.Nombre.Contains(texto, StringComparison.CurrentCultureIgnoreCase))
+            .Select(a => new FilaApp(a.App.Nombre, a.App.Paquete, Inicial(a.App.Nombre), ColorDe(a.App.Paquete), iconos.GetValueOrDefault(a.App.Paquete), preferidas.EsFija(a.App.Paquete), a.Grupo)).ToList();
+        var vista = new ListCollectionView(lista);
+        if (lista.Any(a => a.Grupo != Preferidas.Todas)) vista.GroupDescriptions.Add(new PropertyGroupDescription(nameof(FilaApp.Grupo)));
+        apps.ItemsSource = vista;
         appsVacio.Visibility = lista.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
