@@ -31,6 +31,11 @@ Windows puede avisar que el editor es desconocido, porque el instalador no está
 | --- | --- |
 | ![Estilo Terminal](imagenes/terminal.png) | ![Estilo Manifiesto](imagenes/manifiesto.png) |
 
+## Inspiración
+El nombre y los tres estilos están inspirados en **Death Stranding**. Gracias a **Hideo Kojima**, un crack, y a todo Kojima Productions por un juego que trata justamente de esto: tender puentes y volver a conectar.
+
+Bridge es un proyecto hecho por un fan. No está afiliado a Kojima Productions ni a Sony, y no usa imágenes, logos ni otros materiales del juego.
+
 ## Créditos
 Funciona gracias a [scrcpy](https://github.com/Genymobile/scrcpy), de Genymobile, y a adb, de Google.
 
