@@ -1,0 +1,6 @@
+# Se generan al compilar
+bin/
+obj/
+publicado/
+instalador/
+*.exe

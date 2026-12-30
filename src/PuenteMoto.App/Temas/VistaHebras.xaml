@@ -1,0 +1,74 @@
+<UserControl x:Class="PuenteMoto.App.Temas.VistaHebras"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:PuenteMoto.App.Temas">
+    <Grid>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#10161B" Offset="0"/><GradientStop Color="#2A363D" Offset="0.4"/>
+                <GradientStop Color="#182025" Offset="0.5"/><GradientStop Color="#080B0D" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="1.05*" MaxHeight="318"/>
+            <RowDefinition Height="1.2*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <t:Lluvia Grid.RowSpan="2" Capa="0"/>
+        <t:Lluvia Grid.RowSpan="2" Capa="1"/>
+        <t:Lluvia Grid.RowSpan="2" Capa="2"/>
+
+        <Grid Margin="40,16,40,0">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <StackPanel>
+                <t:Hueco De="modelo"/>
+                <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                    <t:Hueco De="conexion"/>
+                    <t:Hueco De="bateria" Margin="14,0,0,0"/>
+                    <t:Hueco De="carga" Margin="6,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="B R I D G E" AutomationProperties.Name="Bridge" FontSize="30" FontWeight="Light" Margin="20,-4,20,0"/>
+            <StackPanel Grid.Column="2" HorizontalAlignment="Right">
+                <TextBlock Text="Esta PC" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                <t:Hueco De="emergencia" HorizontalAlignment="Right" Margin="0,-2,0,0"/>
+            </StackPanel>
+        </Grid>
+
+        <t:Puente Grid.Row="1" Hebra="{DynamicResource Texto}" Realce="{DynamicResource Acento}" Margin="0,8,0,8">
+            <t:Hueco De="pantalla"/><t:Hueco De="girar"/><t:Hueco De="capturar"/><t:Hueco De="grabar"/><t:Hueco De="detener"/>
+            <t:Hueco De="camara"/><t:Hueco De="enviar"/><t:Hueco De="traer"/><t:Hueco De="sonar"/><t:Hueco De="ajustes"/>
+        </t:Puente>
+
+        <Grid Grid.Row="2" Margin="40,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/><ColumnDefinition Width="36"/><ColumnDefinition/><ColumnDefinition Width="36"/><ColumnDefinition Width="200"/>
+            </Grid.ColumnDefinitions>
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Height="34" Margin="8,0,6,6">
+                    <TextBlock Style="{DynamicResource Titulo}" Text="Apps"/>
+                    <t:Hueco De="cargarApps" DockPanel.Dock="Right" Margin="6,0,0,0"/>
+                    <t:Hueco De="buscador" Margin="20,0,0,0"/>
+                </DockPanel>
+                <t:Hueco De="listaApps"/>
+            </DockPanel>
+            <DockPanel Grid.Column="2">
+                <DockPanel DockPanel.Dock="Top" Height="34" Margin="8,0,14,6">
+                    <t:Hueco De="globo" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                    <TextBlock Style="{DynamicResource Titulo}" Text="Notificaciones"/>
+                </DockPanel>
+                <t:Hueco De="listaAvisos"/>
+            </DockPanel>
+            <DockPanel Grid.Column="4">
+                <DockPanel DockPanel.Dock="Top" Height="34" Margin="0,0,0,6"><TextBlock Style="{DynamicResource Titulo}" Text="Conexión"/></DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <t:Hueco De="equipos" Margin="0,0,0,4"/>
+                    <t:Hueco De="buscar"/><t:Hueco De="vincular"/><t:Hueco De="conectarWifi"/><t:Hueco De="desactivarWifi"/>
+                </StackPanel>
+                <t:Hueco De="registro" Margin="-2,8,0,0"/>
+            </DockPanel>
+        </Grid>
+        <t:Hueco Grid.Row="3" De="soltar" Height="42" Margin="40,12,40,20"/>
+    </Grid>
+</UserControl>

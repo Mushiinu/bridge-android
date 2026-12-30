@@ -1,0 +1,223 @@
+<!-- Etiqueta de carga: grafito, papel y naranja industrial -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:t="clr-namespace:PuenteMoto.App.Temas">
+    <SolidColorBrush x:Key="Fondo" Color="#24282A"/>
+    <SolidColorBrush x:Key="Tarjeta" Color="#2F3538"/>
+    <SolidColorBrush x:Key="Elevado" Color="#454C50"/>
+    <SolidColorBrush x:Key="Borde" Color="#525A5E"/>
+    <SolidColorBrush x:Key="Texto" Color="#F0EEE8"/>
+    <SolidColorBrush x:Key="Medio" Color="#D3D5D1"/>
+    <SolidColorBrush x:Key="Suave" Color="#B1B7B7"/>
+    <SolidColorBrush x:Key="Acento" Color="#F08A24"/>
+    <SolidColorBrush x:Key="SobreAcento" Color="#17191A"/>
+    <SolidColorBrush x:Key="Activo" Color="#F08A24"/>
+    <SolidColorBrush x:Key="SobreActivo" Color="#17191A"/>
+    <SolidColorBrush x:Key="Papel" Color="#D9D6CD"/>
+    <SolidColorBrush x:Key="Tinta" Color="#17191A"/>
+    <SolidColorBrush x:Key="Bien" Color="#43A873"/>
+    <SolidColorBrush x:Key="Aviso" Color="#F2B84B"/>
+    <SolidColorBrush x:Key="Mal" Color="#FF8F7D"/>
+    <SolidColorBrush x:Key="Riel" Color="#6D7578"/>
+    <SolidColorBrush x:Key="Fila" Color="#33393C"/>
+    <SolidColorBrush x:Key="FilaEncima" Color="#434A4E"/>
+    <FontFamily x:Key="Fuente">Bahnschrift, Segoe UI</FontFamily>
+    <CornerRadius x:Key="Radio">0</CornerRadius>
+    <CornerRadius x:Key="RadioPanel">0</CornerRadius>
+    <CornerRadius x:Key="RadioChico">0</CornerRadius>
+    <CornerRadius x:Key="RadioFila">0</CornerRadius>
+    <CornerRadius x:Key="RadioRiel">0</CornerRadius>
+    <Thickness x:Key="LineaFila">0</Thickness>
+    <Thickness x:Key="RellenoFila">0</Thickness>
+    <Thickness x:Key="MargenFila">0,0,6,6</Thickness>
+
+    <Style x:Key="Panel" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Tarjeta}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Acento}"/>
+        <Setter Property="BorderThickness" Value="5,0,0,0"/>
+        <Setter Property="Padding" Value="18"/>
+    </Style>
+    <Style x:Key="Titulo" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="20"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontStretch" Value="Condensed"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Rotulo" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="#55564F"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="Margin" Value="0,0,0,4"/>
+    </Style>
+    <Style x:Key="Modelo" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Tinta}"/>
+        <Setter Property="FontSize" Value="24"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontStretch" Value="Condensed"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+    <Style x:Key="Estado" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Tinta}"/>
+    </Style>
+    <Style x:Key="Bateria" TargetType="TextBlock" BasedOn="{StaticResource Modelo}"/>
+    <Style x:Key="Carga" TargetType="TextBlock" BasedOn="{StaticResource Estado}"/>
+    <Style x:Key="Globo" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Acento}"/>
+        <Setter Property="Padding" Value="9,2"/>
+        <Setter Property="TextElement.Foreground" Value="{StaticResource Tinta}"/>
+        <Setter Property="TextElement.FontWeight" Value="Bold"/>
+    </Style>
+    <Style x:Key="Buscador" TargetType="Border">
+        <Setter Property="Background" Value="#1B1E20"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="Padding" Value="10,0"/>
+    </Style>
+    <Style x:Key="Barra" TargetType="ProgressBar">
+        <Setter Property="Height" Value="5"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid><Border x:Name="PART_Track" Background="#B3B0A6"/><Border x:Name="PART_Indicator" Background="{StaticResource Tinta}" HorizontalAlignment="Left"/></Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <LinearGradientBrush x:Key="Franjas" MappingMode="Absolute" StartPoint="0,0" EndPoint="20,20" SpreadMethod="Repeat">
+        <GradientStop Color="#F08A24" Offset="0"/><GradientStop Color="#F08A24" Offset="0.5"/>
+        <GradientStop Color="#C96F16" Offset="0.5"/><GradientStop Color="#C96F16" Offset="1"/>
+    </LinearGradientBrush>
+    <DrawingBrush x:Key="Codigo" TileMode="Tile" Viewport="0,0,16,20" ViewportUnits="Absolute" Viewbox="0,0,16,20" ViewboxUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <GeometryDrawing Brush="#17191A">
+                <GeometryDrawing.Geometry>
+                    <GeometryGroup><RectangleGeometry Rect="0,0,2,20"/><RectangleGeometry Rect="5,0,4,20"/><RectangleGeometry Rect="11,0,1,20"/></GeometryGroup>
+                </GeometryDrawing.Geometry>
+            </GeometryDrawing>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <Style x:Key="Zona" TargetType="Rectangle">
+        <Setter Property="Fill" Value="{StaticResource Franjas}"/>
+    </Style>
+    <Style x:Key="ZonaTexto" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Acento}"/>
+        <Setter Property="Padding" Value="14,5"/>
+        <Setter Property="TextElement.Foreground" Value="{StaticResource Tinta}"/>
+    </Style>
+
+    <!-- Renglón del menú de la izquierda -->
+    <Style x:Key="Acceso" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="FontSize" Value="15.5"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Renglon" Background="#1B1E20" BorderBrush="#2F3538" BorderThickness="0,0,0,1" Padding="22,0">
+                        <DockPanel>
+                            <TextBlock x:Name="Dibujo" Text="{TemplateBinding Tag}" Style="{StaticResource Icono}" FontSize="18" Foreground="{StaticResource Acento}" Margin="0,0,16,0"/>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Renglon" Property="Background" Value="#33393C"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Renglon" Property="Background" Value="#33393C"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Renglon" Property="Background" Value="#4A5257"/></Trigger>
+                        <Trigger Property="t:Tema.EnUso" Value="True">
+                            <Setter TargetName="Renglon" Property="Background" Value="{StaticResource Activo}"/>
+                            <Setter TargetName="Dibujo" Property="Foreground" Value="{StaticResource SobreActivo}"/>
+                            <Setter Property="Foreground" Value="{StaticResource SobreActivo}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="Enlace" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Medio}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="Transparent" Padding="0,3"><ContentPresenter/></Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Acento}"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Foreground" Value="{StaticResource Acento}"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="Emergencia" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Tinta}"/>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontStretch" Value="Condensed"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Celda" Background="{StaticResource Acento}" Padding="20,0">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Si se rompe la pantalla" FontSize="12.5" FontWeight="Normal" FontStretch="Normal" Margin="0,0,0,6"/>
+                            <ContentPresenter/>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Celda" Property="Background" Value="#FFA144"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Celda" Property="Background" Value="#FFA144"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="Abrir" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource Elevado}"/>
+        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" Padding="14,4"><ContentPresenter VerticalAlignment="Center"/></Border></ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                <Setter Property="Background" Value="{StaticResource Papel}"/>
+                <Setter Property="Foreground" Value="{StaticResource Tinta}"/>
+            </DataTrigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter Property="Background" Value="{StaticResource Papel}"/>
+                <Setter Property="Foreground" Value="{StaticResource Tinta}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <DataTemplate x:Key="FilaApp">
+        <Border x:Name="Bulto" BorderBrush="#6D7578" BorderThickness="5,0,0,0" Padding="14,8">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource Abrir}" Content="Abrir" AutomationProperties.Name="{Binding Nombre, StringFormat=Abrir {0}}"/>
+                <TextBlock Text="{Binding Nombre}" ToolTip="{Binding Paquete}" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+            </DockPanel>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter TargetName="Bulto" Property="BorderBrush" Value="{StaticResource Acento}"/></DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+    <DataTemplate x:Key="FilaAviso">
+        <StackPanel ToolTip="Doble clic para abrir la app" Margin="12,9">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Hora}" Foreground="{StaticResource Suave}" FontSize="12.5"/>
+                <TextBlock Text="{Binding App}" Foreground="{StaticResource Suave}" FontSize="12.5" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+            </DockPanel>
+            <TextBlock Text="{Binding Titulo}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,2"/>
+            <TextBlock Text="{Binding Texto}" Foreground="{StaticResource Medio}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="54"/>
+        </StackPanel>
+    </DataTemplate>
+    <Style x:Key="PuntoEmergencia" TargetType="Ellipse"><Setter Property="Visibility" Value="Collapsed"/></Style>
+</ResourceDictionary>

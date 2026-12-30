@@ -1,0 +1,164 @@
+<!-- Dos orillas unidas por hebras: negro azulado, blanco niebla y dorado -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:t="clr-namespace:PuenteMoto.App.Temas">
+    <SolidColorBrush x:Key="Fondo" Color="#0F1519"/>
+    <SolidColorBrush x:Key="Tarjeta" Color="#182025"/>
+    <SolidColorBrush x:Key="Elevado" Color="#273137"/>
+    <SolidColorBrush x:Key="Borde" Color="#34424A"/>
+    <SolidColorBrush x:Key="Texto" Color="#EEF2F3"/>
+    <SolidColorBrush x:Key="Medio" Color="#CBD5D9"/>
+    <SolidColorBrush x:Key="Suave" Color="#A3B1B7"/>
+    <SolidColorBrush x:Key="Acento" Color="#F3C06F"/>
+    <SolidColorBrush x:Key="SobreAcento" Color="#1C1406"/>
+    <SolidColorBrush x:Key="Activo" Color="#5B4721"/>
+    <SolidColorBrush x:Key="SobreActivo" Color="#FFE9C2"/>
+    <SolidColorBrush x:Key="Bien" Color="#8FDDB0"/>
+    <SolidColorBrush x:Key="Aviso" Color="#F3C06F"/>
+    <SolidColorBrush x:Key="Mal" Color="#FF9E8F"/>
+    <SolidColorBrush x:Key="Riel" Color="#4A5A62"/>
+    <SolidColorBrush x:Key="Fila" Color="Transparent"/>
+    <SolidColorBrush x:Key="FilaEncima" Color="#22FFFFFF"/>
+    <FontFamily x:Key="Fuente">Segoe UI</FontFamily>
+    <CornerRadius x:Key="Radio">17</CornerRadius>
+    <CornerRadius x:Key="RadioPanel">14</CornerRadius>
+    <CornerRadius x:Key="RadioChico">8</CornerRadius>
+    <CornerRadius x:Key="RadioFila">8</CornerRadius>
+    <CornerRadius x:Key="RadioRiel">2</CornerRadius>
+    <Thickness x:Key="LineaFila">0</Thickness>
+    <Thickness x:Key="RellenoFila">8,6</Thickness>
+    <Thickness x:Key="MargenFila">0,0,6,1</Thickness>
+
+    <Style x:Key="Panel" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Tarjeta}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Borde}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="{StaticResource RadioPanel}"/>
+        <Setter Property="Padding" Value="18"/>
+    </Style>
+    <Style x:Key="Titulo" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="21"/>
+        <Setter Property="FontWeight" Value="Light"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Modelo" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="17"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+    </Style>
+    <Style x:Key="Estado" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Suave}"/>
+        <Setter Property="FontSize" Value="12.5"/>
+    </Style>
+    <Style x:Key="Bateria" TargetType="TextBlock" BasedOn="{StaticResource Estado}">
+        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="Carga" TargetType="TextBlock" BasedOn="{StaticResource Estado}"/>
+    <Style x:Key="Globo" TargetType="Border">
+        <Setter Property="TextElement.Foreground" Value="{StaticResource Acento}"/>
+        <Setter Property="TextElement.FontSize" Value="17"/>
+    </Style>
+    <Style x:Key="Buscador" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{StaticResource Borde}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="Height" Value="30"/>
+    </Style>
+    <Style x:Key="Barra" TargetType="ProgressBar">
+        <Setter Property="Height" Value="2"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid><Border x:Name="PART_Track" Background="{StaticResource Borde}"/><Border x:Name="PART_Indicator" Background="{StaticResource Acento}" HorizontalAlignment="Left"/></Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="Zona" TargetType="Rectangle">
+        <Setter Property="RadiusX" Value="12"/>
+        <Setter Property="RadiusY" Value="12"/>
+        <Setter Property="Fill" Value="#30000000"/>
+        <Setter Property="StrokeDashArray" Value="5 4"/>
+    </Style>
+    <Style x:Key="ZonaTexto" TargetType="Border">
+        <Setter Property="TextElement.Foreground" Value="{StaticResource Suave}"/>
+    </Style>
+
+    <!-- Cada acción cuelga del puente: círculo y nombre -->
+    <Style x:Key="Acceso" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <StackPanel Background="Transparent">
+                        <Border x:Name="Circulo" Width="46" Height="46" CornerRadius="23" Background="#0B1013" BorderBrush="#93A5AD" BorderThickness="1" HorizontalAlignment="Center">
+                            <TextBlock x:Name="Dibujo" Text="{TemplateBinding Tag}" Style="{StaticResource Icono}" FontSize="18" HorizontalAlignment="Center"/>
+                        </Border>
+                        <ContentPresenter HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Circulo" Property="BorderBrush" Value="{StaticResource Acento}"/>
+                            <Setter TargetName="Circulo" Property="Background" Value="#241C0F"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Circulo" Property="Background" Value="{StaticResource Activo}"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Circulo" Property="BorderThickness" Value="2"/></Trigger>
+                        <Trigger Property="t:Tema.EnUso" Value="True">
+                            <Setter TargetName="Circulo" Property="Background" Value="{StaticResource Acento}"/>
+                            <Setter TargetName="Circulo" Property="BorderBrush" Value="{StaticResource Acento}"/>
+                            <Setter TargetName="Dibujo" Property="Foreground" Value="{StaticResource SobreAcento}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Acento}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="Enlace" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource Texto}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="Transparent" Padding="0,5"><ContentPresenter/></Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Acento}"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Foreground" Value="{StaticResource Acento}"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="Emergencia" TargetType="Button" BasedOn="{StaticResource Enlace}">
+        <Setter Property="FontSize" Value="12.5"/>
+    </Style>
+    <Style x:Key="Abrir" TargetType="Button" BasedOn="{StaticResource Enlace}">
+        <Setter Property="Foreground" Value="{StaticResource Acento}"/>
+        <Setter Property="Margin" Value="12,-2,2,-2"/>
+        <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers>
+    </Style>
+
+    <DataTemplate x:Key="FilaApp">
+        <DockPanel>
+            <Ellipse Width="7" Height="7" Fill="#93A5AD" Margin="0,0,14,0"/>
+            <Button DockPanel.Dock="Right" Style="{StaticResource Abrir}" Content="Abrir" AutomationProperties.Name="{Binding Nombre, StringFormat=Abrir {0}}"/>
+            <TextBlock Text="{Binding Nombre}" ToolTip="{Binding Paquete}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+    </DataTemplate>
+    <DataTemplate x:Key="FilaAviso">
+        <StackPanel ToolTip="Doble clic para abrir la app">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Hora}" Foreground="{StaticResource Suave}" FontSize="12.5" Margin="8,0,0,0"/>
+                <TextBlock Text="{Binding Titulo}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+            <TextBlock Text="{Binding App}" Foreground="{StaticResource Suave}" FontSize="12.5" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Text="{Binding Texto}" Foreground="{StaticResource Medio}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="54"/>
+        </StackPanel>
+    </DataTemplate>
+    <Style x:Key="PuntoEmergencia" TargetType="Ellipse"/>
+</ResourceDictionary>

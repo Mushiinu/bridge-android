@@ -1,0 +1,46 @@
+<Window x:Class="PuenteMoto.App.VincularWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vincular sin cable" Width="460" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource Fondo}" Foreground="{DynamicResource Texto}"
+        FontFamily="{DynamicResource Fuente}" FontSize="13.5" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <StackPanel Margin="24,20,24,24">
+        <TextBlock Text="En el celular" Style="{DynamicResource Titulo}" Margin="0,0,0,10"/>
+        <TextBlock TextWrapping="Wrap" LineHeight="22" Foreground="{DynamicResource Medio}">
+            1. Conectalo a la misma red Wi-Fi que esta PC.<LineBreak/>
+            2. Entrá a Ajustes, Opciones para desarrolladores, Depuración inalámbrica, y activala.<LineBreak/>
+            3. Tocá "Vincular dispositivo con código de sincronización" y dejá esa pantalla abierta.
+        </TextBlock>
+
+        <Border Style="{DynamicResource Panel}" Margin="0,18,0,0">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse x:Name="punto" Width="8" Height="8" Fill="{DynamicResource Suave}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="deteccion" Text="Buscando el celular en la red..." Foreground="{DynamicResource Suave}" Margin="8,0,0,0"/>
+                </StackPanel>
+
+                <StackPanel x:Name="panelCodigo">
+                    <TextBlock Text="Código de seis números" Margin="0,16,0,6"/>
+                    <Border Background="{DynamicResource Elevado}" CornerRadius="{DynamicResource RadioChico}" Padding="12,8">
+                        <TextBox x:Name="codigo" FontSize="22" FontWeight="SemiBold" MaxLength="7" AutomationProperties.Name="Código de seis números"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel x:Name="panelDireccion" Visibility="Collapsed">
+                    <TextBlock x:Name="tituloDireccion" Text="Dirección IP y puerto que aparecen junto al código" TextWrapping="Wrap" Margin="0,16,0,6"/>
+                    <Border Background="{DynamicResource Elevado}" CornerRadius="{DynamicResource RadioChico}" Padding="12,8">
+                        <TextBox x:Name="direccion" FontSize="15" AutomationProperties.Name="Dirección IP y puerto"/>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="mensaje" TextWrapping="Wrap" Foreground="{DynamicResource Mal}" Margin="0,12,0,0" Visibility="Collapsed"/>
+
+        <DockPanel Margin="0,18,0,0">
+            <Button x:Name="aceptar" DockPanel.Dock="Right" Style="{StaticResource Primario}" Content="Vincular" IsDefault="True" MinWidth="110"/>
+            <Button x:Name="aMano" Content="Escribir la dirección a mano" HorizontalAlignment="Left" Background="Transparent"/>
+        </DockPanel>
+    </StackPanel>
+</Window>

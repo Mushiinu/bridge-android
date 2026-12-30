@@ -1,0 +1,72 @@
+<UserControl x:Class="PuenteMoto.App.Temas.VistaManifiesto"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="clr-namespace:PuenteMoto.App.Temas">
+    <Grid Background="{DynamicResource Fondo}">
+        <Grid.RowDefinitions><RowDefinition Height="108"/><RowDefinition/></Grid.RowDefinitions>
+
+        <Grid Background="{DynamicResource Papel}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="226"/><ColumnDefinition/><ColumnDefinition Width="160"/><ColumnDefinition Width="206"/>
+            </Grid.ColumnDefinitions>
+            <Border BorderBrush="#9D9A91" BorderThickness="0,0,1,0" Padding="22,0">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="BRIDGE" FontSize="36" FontWeight="Bold" FontStretch="Condensed" Foreground="{DynamicResource Tinta}" Margin="0,-6,0,6"/>
+                    <Grid Height="20" ClipToBounds="True"><Rectangle Fill="{DynamicResource Codigo}"/><t:Lector/></Grid>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" BorderBrush="#9D9A91" BorderThickness="0,0,1,0" Padding="20,0">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{DynamicResource Rotulo}" Text="Celular"/>
+                    <t:Hueco De="modelo"/>
+                    <t:Hueco De="conexion" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Padding="20,0">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Style="{DynamicResource Rotulo}" Text="Batería"/>
+                    <DockPanel><t:Hueco De="bateria"/><t:Hueco De="carga" VerticalAlignment="Bottom" Margin="8,0,0,4"/></DockPanel>
+                    <t:Hueco De="barraBateria" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+            <t:Hueco Grid.Column="3" De="emergencia"/>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="226"/><ColumnDefinition Width="1.35*"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <DockPanel Background="#1B1E20">
+                <StackPanel DockPanel.Dock="Bottom" Margin="22,10,18,16">
+                    <TextBlock Text="Conexión" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <t:Hueco De="equipos" Margin="0,2,0,4"/>
+                    <t:Hueco De="buscar"/><t:Hueco De="vincular"/><t:Hueco De="conectarWifi"/><t:Hueco De="desactivarWifi"/>
+                </StackPanel>
+                <UniformGrid Columns="1" MaxHeight="520" VerticalAlignment="Stretch">
+                    <t:Hueco De="pantalla"/><t:Hueco De="girar"/><t:Hueco De="capturar"/><t:Hueco De="grabar"/><t:Hueco De="detener"/>
+                    <t:Hueco De="camara"/><t:Hueco De="enviar"/><t:Hueco De="traer"/><t:Hueco De="sonar"/><t:Hueco De="ajustes"/>
+                </UniformGrid>
+            </DockPanel>
+            <DockPanel Grid.Column="1" Margin="24,16,18,20">
+                <DockPanel DockPanel.Dock="Top" Height="34" Margin="0,0,6,10">
+                    <TextBlock Style="{DynamicResource Titulo}" Text="Apps"/>
+                    <t:Hueco De="cargarApps" DockPanel.Dock="Right" Margin="6,0,0,0"/>
+                    <t:Hueco De="buscador" Margin="20,0,0,0"/>
+                </DockPanel>
+                <t:Hueco De="soltar" DockPanel.Dock="Bottom" Height="46" Margin="0,12,6,0"/>
+                <t:Hueco De="listaApps"/>
+            </DockPanel>
+            <Border Grid.Column="2" Background="#2B3033" Padding="20,16,14,16">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Height="34" Margin="0,0,6,10">
+                        <t:Hueco De="globo" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                        <TextBlock Style="{DynamicResource Titulo}" Text="Notificaciones"/>
+                    </DockPanel>
+                    <DockPanel DockPanel.Dock="Bottom" Height="104">
+                        <TextBlock DockPanel.Dock="Top" Text="Actividad" Foreground="{DynamicResource Suave}" FontSize="12.5" Margin="0,8,0,4"/>
+                        <t:Hueco De="registro" Margin="-2,0,0,0"/>
+                    </DockPanel>
+                    <t:Hueco De="listaAvisos"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

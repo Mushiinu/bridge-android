@@ -1,0 +1,78 @@
+<Window x:Class="PuenteMoto.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Bridge" Width="1160" Height="800" MinWidth="960" MinHeight="680"
+        WindowStartupLocation="CenterScreen" AllowDrop="True"
+        Background="{DynamicResource Fondo}" Foreground="{DynamicResource Texto}"
+        FontFamily="{DynamicResource Fuente}" FontSize="13.5" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <Grid>
+        <!-- La vista del tema elegido; sus huecos toman los controles de abajo -->
+        <ContentControl x:Name="lugar" Focusable="False"/>
+
+        <Grid x:Name="almacen" Visibility="Collapsed">
+            <Button x:Name="pantalla" Style="{DynamicResource Acceso}" Tag="&#xE7F4;" Content="Ver pantalla"/>
+            <Button x:Name="girar" Style="{DynamicResource Acceso}" Tag="&#xE7AD;" Content="Girar app" ToolTip="Gira la última app que usaste en ventana aparte"/>
+            <Button x:Name="capturar" Style="{DynamicResource Acceso}" Tag="&#xE8B9;" Content="Capturar" ToolTip="Guarda una foto de la pantalla del celular en Descargas\Bridge"/>
+            <Button x:Name="grabar" Style="{DynamicResource Acceso}" Tag="&#xE7C8;" Content="Grabar" ToolTip="Abre la pantalla y la graba en video hasta que toques de nuevo o cierres esa ventana"/>
+            <Button x:Name="detener" Style="{DynamicResource Acceso}" Tag="&#xE73B;" Content="Detener" ToolTip="Cierra la pantalla, la cámara y la grabación"/>
+            <Button x:Name="camara" Style="{DynamicResource Acceso}" Tag="&#xE722;" Content="Usar cámara" ToolTip="También para videollamadas, si tenés OBS instalado"/>
+            <Button x:Name="enviar" Style="{DynamicResource Acceso}" Tag="&#xE898;" Content="Enviar" ToolTip="Envía archivos de la PC al celular"/>
+            <Button x:Name="traer" Style="{DynamicResource Acceso}" Tag="&#xE896;" Content="Traer" ToolTip="Trae fotos, videos y archivos del celular a la PC"/>
+            <Button x:Name="sonar" Style="{DynamicResource Acceso}" Tag="&#xE767;" Content="Hacer sonar" ToolTip="Para encontrarlo, aunque esté en silencio"/>
+            <Button x:Name="ajustes" Style="{DynamicResource Acceso}" Tag="&#xE713;" Content="Opciones" ToolTip="Estilo, cámara, sonido y pantalla del celular"/>
+
+            <TextBlock x:Name="modelo" Style="{DynamicResource Modelo}" Text="Sin celular"/>
+            <StackPanel x:Name="conexion" Orientation="Horizontal">
+                <Ellipse x:Name="punto" Width="8" Height="8" Fill="{DynamicResource Suave}" VerticalAlignment="Center"/>
+                <TextBlock x:Name="estado" Style="{DynamicResource Estado}" Text="Desconectado" Margin="7,0,0,0"/>
+            </StackPanel>
+            <TextBlock x:Name="bateria" Style="{DynamicResource Bateria}" ToolTip="Batería"/>
+            <TextBlock x:Name="carga" Style="{DynamicResource Carga}"/>
+            <ProgressBar x:Name="barraBateria" Style="{DynamicResource Barra}" AutomationProperties.Name="Batería"/>
+            <Button x:Name="emergencia" Style="{DynamicResource Emergencia}" Visibility="Collapsed" ToolTip="Si podrías manejarlo desde esta PC con la pantalla rota">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse x:Name="puntoEmergencia" Style="{DynamicResource PuntoEmergencia}" Width="8" Height="8" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="textoEmergencia"/>
+                </StackPanel>
+            </Button>
+
+            <ComboBox x:Name="equipos" Visibility="Collapsed" AutomationProperties.Name="Equipo"/>
+            <Button x:Name="buscar" Style="{DynamicResource Enlace}" Content="Buscar celular"/>
+            <Button x:Name="vincular" Style="{DynamicResource Enlace}" Content="Vincular sin cable" ToolTip="Con un código, una sola vez (Android 11 o posterior)"/>
+            <Button x:Name="conectarWifi" Style="{DynamicResource Enlace}" Content="Pasar de cable a Wi-Fi" ToolTip="Con el cable puesto; dura hasta que se reinicie el celular"/>
+            <Button x:Name="desactivarWifi" Style="{DynamicResource Enlace}" Content="Desactivar Wi-Fi"/>
+            <TextBox x:Name="registro" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Foreground="{DynamicResource Suave}" FontSize="12" AutomationProperties.Name="Actividad"/>
+
+            <Button x:Name="cargarApps" Padding="8" VerticalAlignment="Center" ToolTip="Volver a leer las apps" AutomationProperties.Name="Actualizar apps">
+                <TextBlock Style="{StaticResource Icono}" FontSize="13" Text="&#xE72C;"/>
+            </Button>
+            <Border x:Name="buscador" Style="{DynamicResource Buscador}">
+                <DockPanel>
+                    <TextBlock Style="{StaticResource Icono}" FontSize="13" Text="&#xE721;" Foreground="{DynamicResource Suave}" Margin="0,0,8,0"/>
+                    <Grid>
+                        <TextBlock x:Name="pista" Text="Buscar una app" Foreground="{DynamicResource Suave}" VerticalAlignment="Center" Margin="3,0" TextTrimming="CharacterEllipsis" IsHitTestVisible="False"/>
+                        <TextBox x:Name="filtro" VerticalContentAlignment="Center" AutomationProperties.Name="Buscar una app"/>
+                    </Grid>
+                </DockPanel>
+            </Border>
+            <Grid x:Name="listaApps">
+                <TextBlock x:Name="appsVacio" Style="{StaticResource Vacio}" Text="Conectá el celular para ver tus apps."/>
+                <ListBox x:Name="apps" ItemTemplate="{DynamicResource FilaApp}" AutomationProperties.Name="Apps"/>
+            </Grid>
+            <Border x:Name="globo" Style="{DynamicResource Globo}" Visibility="Collapsed"><TextBlock x:Name="cantidad"/></Border>
+            <Grid x:Name="listaAvisos">
+                <TextBlock x:Name="avisosVacio" Style="{StaticResource Vacio}" Text="Conectá el celular para ver tus notificaciones."/>
+                <ListBox x:Name="avisos" ItemTemplate="{DynamicResource FilaAviso}" AutomationProperties.Name="Notificaciones"/>
+            </Grid>
+            <Grid x:Name="soltar">
+                <Rectangle x:Name="zona" Style="{DynamicResource Zona}" Stroke="{DynamicResource Borde}" StrokeThickness="1.5"/>
+                <Border Style="{DynamicResource ZonaTexto}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource Icono}" FontSize="15" Text="&#xE898;" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="textoZona" Text="Soltá archivos para enviarlos a Descargas" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,16 @@
+Puente Moto - primera versión
+
+1. En el celular: Ajustes > Acerca del teléfono > tocar 7 veces "Número de compilación".
+   Después, en Opciones para desarrolladores, activar "Depuración por USB".
+2. Instalar el SDK de .NET 8 en la PC.
+3. Descargar scrcpy para Windows (versión 3.0 o superior) desde
+   https://github.com/Genymobile/scrcpy/releases
+4. En esta carpeta: dotnet build -c Release
+5. Copiar el contenido de scrcpy a bin\Release\net8.0-windows\scrcpy\
+6. Conectar el celular, aceptar el permiso y abrir PuenteMoto.exe
+
+La conexión Wi-Fi deja abierta la depuración en la red: usala solo en una red
+de confianza y tocá "Desactivar Wi-Fi" al terminar.
+
+La cámara se ve en una ventana. Para usarla en videollamadas, capturá esa
+ventana con OBS e iniciá la cámara virtual.
