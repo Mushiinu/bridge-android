@@ -31,3 +31,5 @@ Copiar scrcpy (con adb) en publicado\scrcpy\ y abrir publicado\PuenteMoto.exe.
 16. Estilo: en Opciones, elegir Hebras, Terminal o Manifiesto. Cambia al instante, no corta lo que esté abierto y se recuerda al volver a abrir.
 17. Animaciones: cada estilo tiene las suyas. Se apagan en Opciones, y también si Windows tiene desactivados los efectos de animación.
 18. Wi-Fi automático: conectar por USB, esperar el mensaje "Wi-Fi listo" en la actividad y desenchufar; el celular tiene que seguir conectado, ahora por Wi-Fi. Se desactiva en Opciones.
+19. Apps: la estrella pone una app en Favoritas; después van las más usadas y al final todas, con su ícono real. Actualizar apps vuelve a leer los íconos.
+20. Instalador: `powershell -ExecutionPolicy Bypass -File herramientas\instalador\armar.ps1` crea `instalador\InstalarBridge.exe`. Se desinstala desde Configuración, Aplicaciones.
